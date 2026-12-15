@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/* Token desain ArenaKita. Struktur mengikuti wireframe, warna diambil dari lapangan. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-tinta: #10231b;
+  --color-redup: #4d6157;
+  --color-garis: #cdd8d0;
+  --color-kapur: #f2f6f1;
+  --color-lapangan: #14704b; 
+  --color-lapangan-tua: #0e4d35;  /* lebih gelap lagi */
+  --color-stabilo: #cbdb3d;
+  --color-malam: #0a2118;
+  --color-galat: #b3261e;
+  --color-rumput: #24ae77;
+  --color-langit: #87e7f2;
+  --color-aksen: #f11394;
+  --color-aksen-tua: #c70d78;
+
+  --radius-kartu: 12px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+  }
+  button:not(:disabled),
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lapangan);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 33 24 / 0.6);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Lebar konten 1200px seperti "Container 1200" di Figma */
+@utility wadah {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--tepi));
+  margin-inline: auto;
+  padding-inline: var(--tepi);
+  --tepi: 16px;
+  @media (width >= 48rem) {
+    --tepi: 32px;
+  }
+}
+
+@utility geser {
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.halaman-enter-active {
+  transition: opacity 0.18s ease;
+}
+.halaman-enter-from {
+  opacity: 0;
+}
